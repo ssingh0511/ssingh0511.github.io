@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushma Singh Portfolio</title>
+<meta name="description" content="Sushma Singh, Melbourne based Software Engineer building Java and Spring Boot backends and the AWS and GCP platforms that run them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: assured, quiet, senior engineer; facts first, no slogans
+   IDEA: an engineering system diagram, the site reads like a well kept architecture doc
+   PICTURE: code to cluster pipeline under a guardrail layer, set on a deep blueprint band
+   COLOUR and TYPE: deep blueprint navy band, white pages, carmine accent used sparingly; Geist throughout
+   LAYOUT: light hero with overlapping stats strip, titled sections, case study cards, two column timeline, chip skills, dark contact band */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0b1626);--alt:light-dark(#faf6f2,#0e1c30);--ink:light-dark(#1e1611,#e9eef5);--mute:light-dark(#5e544d,#9fb0c3);
+--line:light-dark(#ebe3db,#1f3350);--card:light-dark(#ffffff,#11233b);
+--red:light-dark(#8a5132,#c79a76);--blue:light-dark(#8a5132,#c79a76);--btn:#8f5636;
+--deep:#3a2418;--deep2:#0f2740;--shadow:light-dark(0 1px 2px rgba(46,28,18,.06),0 1px 2px rgba(0,0,0,.4));--lift:light-dark(0 14px 34px rgba(46,28,18,.12),0 14px 34px rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+h1,h2,h3{font-weight:650;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+section{padding:clamp(56px,8vw,104px) 0}
+section.alt{background:var(--alt)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 48px;align-items:end;margin-bottom:40px}
+.head p{color:var(--mute);margin:0;max-width:56ch}
+.eyebrow{display:block;color:var(--red);font-weight:600;font-size:14px;margin-bottom:10px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.mark{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:650;margin-right:auto;white-space:nowrap}
+.mark i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--deep);color:#fff;font:700 13px Geist,sans-serif;font-style:normal;box-shadow:inset 0 -3px 0 #c79a76}
+.links{display:flex;gap:4px}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--alt)}
+.links a.on{color:var(--ink);background:var(--alt)}
+.navcta{flex:none}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line);color:var(--ink);background:var(--card);text-decoration:none;font:600 15px Geist,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn.solid{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.solid:hover{box-shadow:0 8px 20px rgba(143,86,54,.32)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.soft{background:linear-gradient(180deg,#f8f1ea 0%,#fbf7f3 70%,#ffffff 100%);position:relative;isolation:isolate}
+.soft::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 380px at 88% 0%,rgba(138,81,50,.08),transparent 65%)}
+.hero{padding:clamp(56px,8vw,104px) 0 clamp(96px,10vw,140px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--mute);box-shadow:var(--shadow)}
+.pill b{width:8px;height:8px;border-radius:50%;background:#3ccf7e;box-shadow:0 0 0 4px rgba(60,207,126,.2)}
+.hero h1{font-size:clamp(46px,6.6vw,78px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 14px}
+.role{font-size:clamp(19px,2vw,22px);font-weight:500;color:var(--blue);margin:0 0 18px}
+.hero .lede{color:var(--mute);font-size:17.5px;max-width:50ch;margin-bottom:30px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;color:var(--mute);font-size:14px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px}
+.plate{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 24px 50px rgba(60,36,22,.10)}
+.plate svg{display:block;width:100%;height:auto}
+.plate figcaption{font-size:13px;color:var(--mute);padding:8px 8px 2px}
+.flow{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+
+/* stats strip */
+.stats{position:relative;z-index:2;margin-top:calc(-1 * clamp(56px,6vw,76px))}
+.stats .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--lift);overflow:hidden}
+.stat{padding:24px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(28px,3vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.stat b em{font-style:normal;color:var(--red)}
+.stat span{display:block;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.45}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.about p{color:var(--mute);font-size:17px}
+.about p:first-of-type{color:var(--ink);font-size:19px;line-height:1.55}
+.facts{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:8px 24px}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500}
+
+/* projects */
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--alt);border:1px solid var(--line);margin-bottom:28px}
+section.alt .tabs{background:var(--bg)}
+.tab{min-height:42px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 15px Geist,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:transparent}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:light-dark(#f6ece3,#16304f);color:var(--blue)}
+.ic svg{width:22px;height:22px}
+.kind{font-size:13px;font-weight:600;color:var(--blue)}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:7px;background:var(--alt);border:1px solid var(--line);color:var(--ink)}
+.more{margin-top:auto;padding:0;border:0;background:none;color:var(--red);font:600 15px Geist,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;align-self:flex-start}
+.more span{transition:transform .15s}.card:hover .more span{transform:translateX(3px)}
+
+/* experience */
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 40px;padding:30px 0;border-top:1px solid var(--line)}
+.tl>li:last-child{border-bottom:1px solid var(--line)}
+.when{font-size:14px;color:var(--mute);font-weight:500;padding-top:3px;white-space:nowrap}
+.org{color:var(--blue);font-weight:600;font-size:15px;margin-top:4px}
+.tl ul{margin:12px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15.5px}
+.tl ul li{position:relative;padding-left:20px;margin:7px 0}
+.tl ul li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:2px;background:var(--red)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.sk{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.sk h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:8px;height:8px;border-radius:2px;background:var(--red)}
+
+/* education */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ed{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,#f8efe7 0%,#fdf9f6 60%,#ffffff 100%);border:1px solid #ecdccd;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.ed:hover{border-color:#dcc1aa;box-shadow:var(--lift)}
+.ed .ic{display:grid;place-items:center;margin:0;flex:none;width:52px;height:52px;border-radius:14px;background:#f1e2d5;color:#8a5132}
+.ed .ic svg{width:26px;height:26px}
+.ed b{display:block;font-weight:600;line-height:1.35}
+.ed span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.colh{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 14px}
+.stack{display:grid;gap:14px}
+
+/* contact */
+.contact{padding:clamp(64px,9vw,112px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.03em}
+.contact p{color:var(--mute);font-size:17.5px;max-width:46ch;margin-top:16px}
+.cbox{display:grid;gap:12px}
+.cline{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.cline:hover{border-color:var(--blue);box-shadow:var(--lift)}
+.cline svg{width:22px;height:22px;flex:none;color:var(--blue)}
+.cline small{display:block;color:var(--mute);font-size:13px}
+.cline b{display:block;font-weight:500;overflow-wrap:anywhere}
+footer{background:#fff;color:var(--mute);border-top:1px solid var(--line);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px}
+footer a{color:var(--blue);text-decoration:none}
+
+/* dialog */
+dialog{width:min(820px,94vw);max-height:90vh;border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(6,14,24,.6);backdrop-filter:blur(3px)}
+.dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 28px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dh h3{font-size:24px;letter-spacing:-.02em}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.db{padding:6px 28px 30px}
+.db h4{font-size:14px;font-weight:600;color:var(--red);margin:24px 0 8px}
+.db p{color:var(--mute);margin:0}
+.db ul{margin:0;padding:0;list-style:none;color:var(--mute)}
+.db ul li{position:relative;padding-left:20px;margin:7px 0}
+.db ul li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:2px;background:var(--blue)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px;border-radius:14px;background:var(--alt);border:1px solid var(--line)}
+.chain span{padding:7px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+.chain i{font-style:normal;color:var(--red);font-weight:700}
+.result{padding:16px 18px;border-radius:14px;background:light-dark(#f6ece3,#16304f);color:var(--ink)!important;font-weight:500}
+
+@media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}.card,.btn{transition:none}}
+@media(max-width:1000px){.links{display:none}}
+@media(max-width:900px){.hero .wrap,.about,.contact .wrap,.head{grid-template-columns:minmax(0,1fr)}.stats .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.tl>li{grid-template-columns:minmax(0,1fr);gap:4px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.navcta{display:none}.stat{padding:18px}.tabs{display:flex}.tab{flex:1;padding:0 10px}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-1.9 3.6-1.9 3.9 0 4.5 2.5 4.5 5.8v6h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8v5.4h-4z"/></symbol>
+ <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c2.8 2.3 8.2 2.3 11 0v-5"/></symbol>
+ <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/></symbol>
+ <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/></g><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="7.5" cy="16.5" r="1.2" fill="currentColor"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 18.5z"/></symbol>
+ <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="9" width="5" height="6" rx="1.5"/><rect x="16.5" y="9" width="5" height="6" rx="1.5"/><path d="M7.5 12h9M13.5 9l3 3-3 3"/></g></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 19.5 6v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+  <a class="mark" href="#top"><i>SS</i>Sushma Singh</a>
+  <div class="links" id="navLinks">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn solid sm navcta" href="#contact">Get in touch</a>
+</div></nav>
+
+<header class="soft hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b></b>Open to roles across Australia</span>
+      <h1>Sushma Singh</h1>
+      <p class="role">Software Engineer, Backend and Cloud</p>
+      <p class="lede">Six years building backend services in Java and Spring Boot for enterprise clients, and the cloud platforms on AWS and GCP that run them safely.</p>
+      <div class="btns">
+        <a class="btn solid" href="#projects">View projects</a>
+        <a class="btn" data-link="linkedin" href="#"><svg><use href="#i-in"/></svg>LinkedIn</a>
+        <a class="btn" data-link="github" href="#"><svg><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+      <div class="meta">
+        <span><svg><use href="#i-pin"/></svg>Melbourne, VIC</span>
+        <span><svg><use href="#i-badge"/></svg>AWS Certified Developer, Associate</span>
+      </div>
+    </div>
+    <figure class="plate">
+      <svg viewBox="0 0 560 350" role="img" aria-label="Diagram: Java and Spring Boot code flows through build and container stages into a Kubernetes cluster, with a guardrail layer checking every stage">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fbf7f2"/></linearGradient>
+          <g id="node"><rect x="-48" y="-32" width="96" height="64" rx="12" fill="url(#g1)" stroke="#e6d8cb" stroke-width="1.5"/><rect x="-48" y="-32" width="96" height="5" rx="2.5" fill="#8a5132"/></g>
+        </defs>
+        <rect x="20" y="28" width="520" height="56" rx="14" fill="#8a5132" opacity=".06" stroke="#8a5132" stroke-opacity=".35"/>
+        <path d="M280 40 l20 7 v12 c0 10 -9 16 -20 20 c-11 -4 -20 -10 -20 -20 v-12z" fill="#8a5132"/>
+        <path d="M272 58 l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="44" y="61" font-size="15" font-family="Geist,sans-serif" fill="#8a5132" font-weight="600">Guardrails</text>
+        <text x="516" y="61" font-size="13" font-family="Geist,sans-serif" fill="#5e544d" text-anchor="end">policy, IAM, budget</text>
+        <g stroke="#8a5132" stroke-width="1.2" stroke-dasharray="3 4" opacity=".45"><line x1="80" y1="84" x2="80" y2="158"/><line x1="213" y1="84" x2="213" y2="158"/><line x1="346" y1="84" x2="346" y2="158"/><line x1="480" y1="84" x2="480" y2="158"/></g>
+        <path class="flow" d="M128 190 H165 M261 190 H298 M394 190 H432" stroke="#8a5132" stroke-width="3" fill="none"/>
+        <use href="#node" x="80" y="190"/><use href="#node" x="213" y="190"/><use href="#node" x="346" y="190"/><use href="#node" x="480" y="190"/>
+        <g font-family="Geist,sans-serif" font-size="15" font-weight="600" fill="#1e1611" text-anchor="middle">
+          <text x="80" y="196">Code</text><text x="213" y="196">Build</text><text x="346" y="196">Container</text><text x="480" y="196">Cluster</text>
+        </g>
+        <g font-family="Geist,sans-serif" font-size="12" fill="#5e544d" text-anchor="middle">
+          <text x="80" y="244">Java, Spring Boot</text><text x="213" y="244">Jenkins, Maven</text><text x="346" y="244">Docker, Ansible</text><text x="480" y="244">EKS, GKE</text>
+        </g>
+        <rect x="20" y="272" width="520" height="56" rx="14" fill="#faf6f2" stroke="#e6d8cb" stroke-dasharray="4 5"/>
+        <g font-family="Geist,sans-serif" font-size="15" font-weight="600" fill="#1e1611" text-anchor="middle">
+          <text x="125" y="305">AWS</text><text x="280" y="305">GCP</text><text x="435" y="305">Terraform</text>
+        </g>
+      </svg>
+      <figcaption>From backend code to running service, checked at every step.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="stats"><div class="wrap"><div class="grid4">
+  <div class="stat"><b>6<em>+</em></b><span>years in software engineering</span></div>
+  <div class="stat"><b>20 to 30<em>%</em></b><span>fewer defects from my Spring Boot work</span></div>
+  <div class="stat"><b>80<em>%</em></b><span>test coverage held across releases</span></div>
+  <div class="stat"><b>100<em>+</em></b><span>GCP projects provisioned at Deakin</span></div>
+</div></div></div>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <span class="eyebrow">About</span>
+    <h2 style="margin-bottom:24px">Backend engineer who also runs the platform</h2>
+    <p>I am a Software Engineer with 6+ years of experience, most of it as a backend engineer building enterprise applications in Java and Spring Boot.</p>
+    <p>At Capgemini, LTIMindtree and Cognizant I shipped features across many releases for enterprise clients: REST APIs, Spring Boot services, Node.js, automated notifications, security fixes and the tests that keep production releases safe. I worked closely with client stakeholders from requirements through to deployment and maintenance.</p>
+    <p>More recently at Deakin University I moved closer to the platform: provisioning GCP projects for academic units, operating Cloud Run Functions and writing Python audits across a very large cloud estate. That gives me both sides, the service and the infrastructure it runs on.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Melbourne, Victoria</dd></div>
+    <div><dt>Experience</dt><dd>6+ years, enterprise, government and higher education</dd></div>
+    <div><dt>Core stack</dt><dd>Java, Spring Boot, Python, AWS, GCP, Terraform, Kubernetes</dd></div>
+    <div><dt>Education</dt><dd>Master of IT (Professional), Deakin University</dd></div>
+    <div><dt>Looking for</dt><dd>Software, Backend, DevOps, SRE and Cloud Engineer roles</dd></div>
+  </dl>
+</div></section>
+
+<section id="projects" class="alt"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">Projects</span><h2>Selected work</h2></div>
+    <p>Backend and cloud work from my roles, plus personal builds. Open any project for the problem, architecture and decisions behind it.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-pro" aria-selected="true" data-g="pro">Professional</button>
+    <button class="tab" role="tab" id="tab-personal" aria-selected="false" data-g="personal">Personal</button>
+  </div>
+  <div class="cards" id="cards" role="tabpanel"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">Experience</span><h2>Where I've worked</h2></div>
+    <p>From Java services for enterprise clients to cloud provisioning in higher education.</p>
+  </div>
+  <ol class="tl" id="expList"></ol>
+</div></section>
+
+<section id="skills" class="alt"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">Skills</span><h2>What I work with</h2></div>
+    <p>Backend first, with the cloud, infrastructure and reliability practice to run it in production.</p>
+  </div>
+  <div class="skills" id="skillGrid"></div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">Education</span><h2>Study and certifications</h2></div>
+  </div>
+  <div class="two">
+    <div>
+      <p class="colh">Education</p>
+      <div class="stack">
+        <div class="ed"><span class="ic"><svg><use href="#i-cap"/></svg></span><div><b>Master of Information Technology (Professional)</b><span>Deakin University, Mar 2024 to Nov 2025</span><span>Dual major: Software and Services Development; Networking and Cloud Technologies</span></div></div>
+        <div class="ed"><span class="ic"><svg><use href="#i-cap"/></svg></span><div><b>Bachelor of Engineering (Computer Science)</b><span>Pune University, Jul 2013 to Jul 2017</span></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="colh">Certifications and courses</p>
+      <div class="stack">
+        <div class="ed"><span class="ic"><svg><use href="#i-badge"/></svg></span><div><b>AWS Certified Developer, Associate</b><span>Amazon Web Services</span></div></div>
+        <div class="ed"><span class="ic"><svg><use href="#i-badge"/></svg></span><div><b>Software Engineering, Java Tech Stack</b><span>NIIT</span></div></div>
+        <div class="ed"><span class="ic"><svg><use href="#i-badge"/></svg></span><div><b>AWS Solutions Architecture</b><span>Udemy, course completion</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="soft contact" id="contact" style="background:linear-gradient(180deg,#ffffff,#f8f1ea)"><div class="wrap">
+  <div>
+    <h2>Let's connect</h2>
+    <p>Open to Software, Backend, DevOps, SRE and Cloud Engineer roles across Australia. I'd love to hear about your team and what you're building.</p>
+    <div class="btns" style="margin-top:28px">
+      <a class="btn solid" href="mailto:sushmasingh0511@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
+      <a class="btn" data-link="linkedin" href="#"><svg><use href="#i-in"/></svg>Connect on LinkedIn</a>
+    </div>
+  </div>
+  <div class="cbox">
+    <a class="cline" href="mailto:sushmasingh0511@gmail.com"><svg><use href="#i-mail"/></svg><span><small>Email</small><b>sushmasingh0511@gmail.com</b></span></a>
+    <a class="cline" data-link="linkedin" href="#"><svg><use href="#i-in"/></svg><span><small>LinkedIn</small><b>linkedin.com/in/sushma-singh-27836211a</b></span></a>
+    <a class="cline" data-link="github" href="#"><svg><use href="#i-gh"/></svg><span><small>GitHub</small><b>github.com/ssingh0511</b></span></a>
+    <div class="cline" style="cursor:default"><svg><use href="#i-pin"/></svg><span><small>Location</small><b>Melbourne, Victoria</b></span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Sushma Singh</span><a href="#top">Back to top ↑</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dh"><div><span class="kind" id="dlgKind"></span><h3 id="dlgTitle"></h3></div><button class="x" id="dlgClose" aria-label="Close">×</button></div>
+  <div class="db" id="dlgBody"></div>
+</dialog>
+
+<script>
+{
+const LINKS={linkedin:'https://www.linkedin.com/in/sushma-singh-27836211a',github:'https://github.com/ssingh0511'};
+const projects=[
+ {group:'pro',kind:'Capgemini, backend',title:'Email Based Work Order Approvals',
+  blurb:'Let vendors approve work orders straight from an email instead of logging into the portal, with the database updated in real time.',
+  tags:['Java','Spring Boot','Node.js','REST APIs'],
+  problem:'Vendors had to sign in to the enterprise portal to approve each work order, which added manual effort and slowed approvals down.',
+  chain:['Work order raised','Notification email to vendor','Vendor approves by email','REST API','Database updated in real time'],
+  approach:['Built an automated mailing and notification feature on the existing Java, Spring Boot and Node.js application.','Exposed the approval through REST APIs so an email response updates the work order record in real time.','Delivered as part of 8 to 9 releases in a 10 to 13 member team, working with client stakeholders on requirements.'],
+  decisions:['Covered the feature with release test cases as part of keeping 80 percent test coverage.'],
+  result:'Cut manual effort by 20 percent for the approval process.'},
+ {group:'pro',kind:'LTIMindtree, backend',title:'Spring Boot Backend Services and Performance',
+  blurb:'Backend services and API endpoints in Java and Spring Boot for enterprise systems, plus the tuning and production support that kept them reliable.',
+  tags:['Java','Spring Boot','REST APIs','Microservices','Caching','Jira'],
+  problem:'Enterprise clients needed new functionality and upgrades without adding defects to systems used across the business.',
+  chain:['Client requirements','REST API endpoints','Spring Boot service layer','Database and external systems','CI/CD release'],
+  approach:['Translated client requirements into technical specifications, then built business logic, API endpoints and service layer components in Java and Spring Boot, handling 2 to 3 Jira tickets weekly.','Extended existing modules and integrated external systems through APIs.','Found bottlenecks through performance analysis, log monitoring and code reviews, then applied query tuning, refactoring and caching.','Resolved production incidents with root cause analysis, and supported releases with build validation and post deployment checks.'],
+  decisions:['Followed microservices design principles for new service layer components.','Kept backward compatibility when extending modules, so existing integrations kept working.'],
+  result:'Reduced defects by 20 to 30 percent.'},
+ {group:'pro',kind:'Deakin University, cloud',title:'GCP Provisioning and Quarterly Audit',
+  blurb:'Faster GCP project provisioning for academic units, plus a Python audit that narrows a huge estate to the projects that need review.',
+  tags:['GCP','Python','Cloud Run Functions','Google Apps Script','ServiceNow'],
+  problem:'Provisioning took 2 to 3 days per request, and reviewing over 100,000 GCP projects for risk by hand was not realistic.',
+  chain:['ServiceNow request','Provisioning workflow','Guardrail Cloud Functions','Python audit script','Quarterly review list'],
+  approach:['Provisioned over 100 GCP projects for academic units and maintained the workflows and runbooks behind them.','Operated 7 to 10 Cloud Run Functions and debugged guardrail functions against validation standards.','Built a Python script filtering over 100,000 projects down to the 100 to 1000 needing quarterly review, auditing unattended projects, service account keys and unrestricted API keys.','Developed the frontend for a Google Apps Script inventory of cloud services with RACI based accountability.'],
+  decisions:[],
+  result:'Provisioning turnaround dropped from 2 to 3 days to 1 to 2 hours.'},
+ {group:'personal',kind:'Personal project',title:'GCP Guardrail Automation and Compliance Platform',
+  blurb:'A self service GCP provisioning platform modelled on university project factories, with guardrails enforced from day one.',
+  tags:['Terraform','GCP Org Policy','Cloud Functions','Cloud Run Job','GKE','Python'],
+  problem:'Universities hand out cloud projects to many academic units. Without a factory and guardrails, each new project risks public IPs, leaked keys and runaway spend.',
+  chain:['Request','Python Cloud Function validates','Terraform project factory','Org Policy guardrails','Daily Cloud Run Job scan','JSON compliance report'],
+  approach:['Built a Terraform project factory that creates isolated GCP projects on demand, each with scoped IAM service accounts and automatic budget alerts.','Wrote a Python Cloud Function to validate provisioning requests before anything is created.','Added a daily compliance scan as a Cloud Run Job that audits policy drift and writes a JSON report.','Containerised the scan job and a sample workload and deployed to GKE, backed by unit tests.'],
+  decisions:['Org Policy guardrails block external IPs, disable key creation and restrict regions, so the safe path is the default path.','Workload Identity Federation instead of downloaded service account keys, removing a whole class of secret leaks.'],
+  result:'A repeatable, auditable way to hand out GCP projects that mirrors the provisioning work I later did at Deakin.'},
+ {group:'personal',kind:'Personal project',title:'CI/CD and Container Orchestration Pipeline on AWS',
+  blurb:'An end to end pipeline taking a Java web app from a Git commit through build and containerisation to Amazon EKS.',
+  tags:['Jenkins','Maven','Ansible','Docker','Amazon EKS','EC2'],
+  problem:'Manual builds and hand copied artefacts make releases slow and error prone. The goal was one automated path from commit to a running Kubernetes deployment.',
+  chain:['GitHub commit','Jenkins + Maven build','Ansible control node','Docker image to Docker Hub','EKS rolling update'],
+  approach:['Provisioned Linux EC2 instances as Jenkins, Ansible and Docker hosts, and integrated GitHub with Jenkins so every commit triggers a Maven build.','Evolved the CD jobs from deploying WAR artefacts to Tomcat, to Docker containers, using Publish Over SSH to hand artefacts to Ansible.','Wrote Dockerfiles and Ansible playbooks to build images, push to Docker Hub and replace running containers.','Stood up an EKS cluster with eksctl, kubectl and a scoped IAM role.'],
+  decisions:['Deployment and LoadBalancer Service manifests with two replicas and rolling updates, for zero downtime releases.','Ansible drives the EKS bootstrap server, so Jenkins never needs direct cluster credentials.'],
+  result:'A single automated path from commit to deployment on Kubernetes, with no manual release steps.'},
+ {group:'personal',kind:'Personal project series',title:'AWS Well Architected Framework Project Series',
+  blurb:'Five independent cloud solutions, each built around one or more pillars of the AWS Well Architected Framework.',
+  tags:['EC2','VPC','RDS','Lambda','API Gateway','DynamoDB','CloudWatch','EventBridge'],
+  problem:'Each pillar (Security, Reliability, Operational Excellence, Performance Efficiency, Cost Optimisation) asks different things of an architecture. I wanted a working example of each.',
+  chain:['Secure ecommerce','Highly available medical web app','Serverless inventory backend','Ops monitoring to Slack','Cost governance'],
+  approach:['Secure ecommerce platform with network isolation in a VPC.','Highly available medical web application on EC2 and RDS.','Serverless inventory backend using Lambda, API Gateway and DynamoDB.','Real time operations monitoring with CloudWatch, integrated with Slack.','Automated cost governance that flags unused resources using EventBridge.'],
+  decisions:['Kept each solution independent so each pillar could be reasoned about and demonstrated on its own.'],
+  result:'A portfolio of five working AWS architectures covering all five pillars of the framework.'}
+];
+
+const exp=[
+ {when:'Mar 2026 to Jun 2026',org:'Deakin University, Victoria',role:'Software Engineer, GCP Cloud Provision',pts:['Provisioned over 100 GCP projects for academic units, cutting turnaround from 2 to 3 days to 1 to 2 hours.','Operated 7 to 10 Cloud Run Functions and debugged guardrail Cloud Functions against validation standards.','Built a Python script filtering over 100,000 GCP projects down to those needing quarterly review, auditing unattended projects, service account keys and unrestricted API keys.','Developed the frontend for a Google Apps Script inventory of cloud services with RACI based accountability.']},
+ {when:'Mar 2025 to Feb 2026',org:'Deakin University, Victoria',role:'Sessional Academic',pts:['Provided technical support across 6 to 7 units per trimester, each serving 50 to 100 students, in hybrid live sessions.']},
+ {when:'Sep 2022 to Jan 2024',org:'Capgemini',role:'Consultant, Software Developer',pts:['Engineered enterprise features across 8 to 9 releases in a 10 to 13 member team using Java, Spring Boot, Node.js and REST APIs.','Automated email based work order approvals for vendors, cutting manual effort by 20 percent.','Resolved 10 to 15 vulnerabilities each cycle and kept test coverage at 80 percent.','Supported deployment, configuration and monitoring of applications on AWS for high availability and fault tolerance.']},
+ {when:'Sep 2021 to Sep 2022',org:'LTIMindtree (now LTM)',role:'Senior Software Engineer',pts:['Designed and developed backend services in Java and Spring Boot with RESTful APIs, following microservices design principles.','Delivered new functionality that reduced defects by 20 to 30 percent, extending existing modules and integrating external systems through APIs with backward compatibility.','Improved performance through log monitoring, code reviews, query tuning, refactoring and caching.','Resolved production incidents through root cause analysis, and supported CI/CD releases with build validation and post deployment verification.','Led client knowledge transfer sessions and maintained design documents, API specifications and runbooks.']},
+ {when:'Mar 2019 to Sep 2021',org:'Cognizant',role:'Programmer Analyst',pts:['Wrote and maintained backend features in Java and Maven for a Utility and Energy enterprise application used daily by field technicians, integrating with databases and external systems.','Diagnosed defects through unit testing and root cause analysis using logs and monitoring tools, keeping the system stable and highly available.','Wrote 27 to 30 VBScript and PowerShell automations, saving 7 to 8 hours of work each week.','Built 5 real time Power BI reports giving over 100 technicians mobile visibility.']},
+ {when:'Aug 2017 to Jun 2018',org:'Neeyamo',role:'Client Service Executive',pts:['Managed verification for 15 Asia and US based accounts against compliance standards.']}
+];
+
+const skills=[
+ ['Backend','Java, Spring Boot, Hibernate, REST APIs, microservices, Node.js, Express.js, Maven'],
+ ['Data','MySQL, SQL Server, Oracle, DynamoDB, Power BI'],
+ ['Cloud','AWS, GCP, IAM and access governance, cloud guardrails'],
+ ['Infrastructure and DevOps','Terraform, Docker, Kubernetes (EKS and GKE), Jenkins, Ansible'],
+ ['Reliability and support','Root cause analysis, production incident support, log and monitoring tools, release validation'],
+ ['Scripting and testing','Python, PowerShell, VBScript, Postman, unit and integration testing'],
+ ['Tools and delivery','Git, Bitbucket, Jira, Rally, Postman, ServiceNow, Agile']
+];
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=p=>/cloud|gcp|deakin/i.test(p.kind+p.title)?(/pipeline/i.test(p.title)?'i-flow':(/guardrail/i.test(p.title)?'i-shield':'i-cloud')):(/pipeline/i.test(p.title)?'i-flow':(/well architected/i.test(p.title)?'i-cloud':'i-server'));
+
+const renderCards=g=>{
+  $('#cards').innerHTML=projects.map((p,i)=>p.group!==g?'':`<article class="card"><span class="ic"><svg><use href="#${icon(p)}"/></svg></span><span class="kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="more" data-i="${i}">View case study <span>→</span></button></article>`).join('');
+};
+renderCards('pro');
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  renderCards(t.dataset.g);
+}));
+
+$('#expList').innerHTML=exp.map(e=>`<li><div class="when">${esc(e.when)}</div><div><h3>${esc(e.role)}</h3><div class="org">${esc(e.org)}</div><ul>${e.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></li>`).join('');
+
+$('#skillGrid').innerHTML=skills.map(([h,b])=>`<div class="sk"><h3><i></i>${esc(h)}</h3><ul class="tags">${b.split(/,\s*/).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+
+const dlg=$('#dlg');
+$('#cards').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-i]');if(!b)return;
+  const p=projects[+b.dataset.i];
+  $('#dlgKind').textContent=p.kind;
+  $('#dlgTitle').textContent=p.title;
+  $('#dlgBody').innerHTML=`<h4>Problem</h4><p>${esc(p.problem)}</p><h4>Architecture</h4><div class="chain">${p.chain.map(c=>`<span>${esc(c)}</span>`).join('<i>→</i>')}</div><h4>Engineering approach</h4><ul>${p.approach.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.decisions.length?`<h4>Key engineering decisions</h4><ul>${p.decisions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<h4>Result</h4><p class="result">${esc(p.result)}</p>`;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+});
+$('#dlgClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
+
+document.querySelectorAll('[data-link]').forEach(a=>{
+  const u=LINKS[a.dataset.link];
+  if(u){a.href=u;a.target='_blank';a.rel='noopener'}else a.style.display='none';
+});
+
+const navA=[...document.querySelectorAll('#navLinks a')];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+}
+</script>
+</body>
+</html>
